@@ -241,7 +241,7 @@
   <div class="brand">
     <span class="logo">ととの<span class="ac">え</span></span>
     <span class="tag" data-i18n="tag">note画像ととのえツール</span>
-    <span class="ver">v0.17</span>
+    <span class="ver">v0.18</span>
   </div>
   <button class="btn-line" id="addBtn"><span data-i18n="add_btn">追加要素</span> <span class="plus">＋</span></button>
   <span class="pro-mark hidden" id="proMark" data-i18n-title="pro_title" title="追加要素 解放済み">✓</span>
@@ -372,7 +372,7 @@
 </main>
 
 <footer>
-  <span data-i18n="footer_privacy">画像はブラウザ内で処理され、サーバーに保存されません（訪問数のみ匿名で記録）。</span>
+  <span data-i18n="footer_privacy">画像はブラウザ内で処理され、サーバーに保存されません。</span>
   <span class="foot-meta">
     <span class="credit">
       <span class="author" data-i18n="author">キノメノ</span>
@@ -478,7 +478,7 @@ const I18N={
     f_textsize:"文字サイズ", f_textcolor:"文字色", color_auto:"自動",
     f_font:"フォント", font_gothic:"ゴシック", font_mincho:"明朝",
     reset:"↺ リセット（最初からやり直す）",
-    footer_privacy:"画像はブラウザ内で処理され、サーバーに保存されません（訪問数のみ匿名で記録）。",
+    footer_privacy:"画像はブラウザ内で処理され、サーバーに保存されません。",
     author:"キノメノ", link_intro:"note.com/kinomeno", link_kofi:"☕ Ko-fi", link_tip:"♡ チップ", support_label:"応援する：",
     f_pos:"位置", pos_x:"横", pos_y:"縦", pos_center:"中央に戻す",
     panel_title:"追加要素", panel_desc:"パスワードを入力すると、追加要素のロックが解除されます。",
@@ -510,7 +510,7 @@ const I18N={
     f_textsize:"Text size", f_textcolor:"Text color", color_auto:"Auto",
     f_font:"Font", font_gothic:"Sans", font_mincho:"Serif",
     reset:"↺ Reset (start over)",
-    footer_privacy:"Images are processed in your browser — nothing is uploaded (only anonymous visit counts are recorded).",
+    footer_privacy:"Images are processed in your browser and never uploaded.",
     author:"Kinomeno", link_intro:"note.com/kinomeno", link_kofi:"☕ Ko-fi", link_tip:"♡ Tip", support_label:"Support →",
     f_pos:"Position", pos_x:"X", pos_y:"Y", pos_center:"Center",
     panel_title:"Add-ons", panel_desc:"Enter the password to unlock the add-ons.",
@@ -900,6 +900,7 @@ function setupFloatDrag(){
   'use strict';
   if(typeof window==='undefined'||typeof document==='undefined'||typeof Image==='undefined')return;
   try{ if(!/^https?:$/.test(location.protocol))return; }catch(e){return;}
+  try{ if(/[?&]kn_notrack=1(?:&|$)/.test(location.search)){ window.knTrack=function(){}; return; } }catch(e){}
   var APP='totonoe', EP='https://song2game-publish.kinomeno.workers.dev/track', sentOpen=false;
   function send(ev){
     ev=String(ev||'').toLowerCase();
